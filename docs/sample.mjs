@@ -1,0 +1,1 @@
+export default "id,fournisseur,produit,marque,variante,lot,quantite,unite,prix_eur\na1,Atlas,Cola Original 6 x 330 ml,Nova,original,6,330,ml,4.50\nb1,Boreal,Cola Classic 33 cl pack de 6,Nova,original,6,330,ml,4.20\nc1,Cedar,Cola Zero 6 x 330 ml,Nova,zero,6,330,ml,3.90\nd1,Delta,Cola Original 12 x 330 ml,Nova,original,12,330,ml,8.05\n";
