@@ -1,6 +1,6 @@
 # procurement-ai-copilot
 
-[Try the browser demo](https://luxurianttech.github.io/procurement-ai-copilot/)
+[Try the browser demo](https://luxuriant-achats.vercel.app/)
 
 Compare structured synthetic offers, inspect variant warnings, and edit a one-line invoice check in euros. A single CSV can include several suppliers. For the six-can example, the app identifies Boreal as 30 cents cheaper than Atlas and asks the buyer to review the comparison. It does not make an automatic substitution.
 
