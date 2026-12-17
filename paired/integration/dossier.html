@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier d’achat · Contrôle et conditions</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/dossier/feuille.css">
+<header><nav aria-label="Parcours"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8l2 3h8v12H3z M7 12h10M7 16h6"/></svg> Achats · Démo locale</strong><a href="/retail">Données</a><a href="/">Comparateur</a><a aria-current="page" href="/dossier">Dossier</a></nav></header>
+<main>
+<div class="kicker">Fournisseurs fictifs / Catalogue en euros</div>
+<h1>Contrôle avant paiement</h1>
+<section>
+<div><small>01 &nbsp; / &nbsp; Facture</small><h2>Vérifier une ligne</h2><p>Comparez le total facturé au prix des lots du catalogue, hors taxes, remises et transport.</p></div>
+<form id="bill">
+<label for="item">Offre du fournisseur</label><select required id="item"><option value="">Chargement…</option></select>
+<div class="row"><div><label for="packs">Nombre de lots</label><input id="packs" type="number" min="1" max="1000000" required value="12"></div>
+<div><label for="amount">Total facturé en euros</label><input id="amount" type="text" inputmode="decimal" pattern="[0-9]{1,10}([,.][0-9]{1,2})?" maxlength="13" required value="54,00"></div></div>
+<button type="submit">Contrôler la facture</button>
+<div id="delta" aria-live="polite"></div></form></section>
+<section>
+<div><small>02 &nbsp; / &nbsp; Contrats</small><h2>Comparer les délais</h2><p>Interrogez cinq extraits fictifs sur les délais de paiement ou de livraison. Chaque réponse reprend la clause et sa référence.</p></div>
+<form id="termsForm"><label for="question">Question sur les conditions</label>
+<input id="question" value="Quel est le délai de paiement ?" minlength="2" maxlength="250" required>
+<button id="terms" type="submit">Chercher dans les clauses</button>
+<div id="clauses" aria-live="polite"></div></form></section>
+<section>
+<div><small>03 &nbsp; / &nbsp; Revue humaine</small><h2>Examiner une alternative</h2><p>Une ressemblance peut masquer une recette différente. Vérifiez le conditionnement, la composition et les restrictions avant de retenir une piste. Le choix reste dans ce navigateur pour cette version des deux offres. Il ne valide aucune substitution.</p></div>
+<div class="field"><label for="reviewRef">Référence à comparer</label><select id="reviewRef"></select>
+<div id="review" aria-live="polite"></div></div></section>
+<footer>Données synthétiques. Le contrôle utilise une seule ligne du catalogue. Aucune commande ni aucun paiement ne sont transmis.</footer>
+</main>
+<script src="/dossier/achats.js" defer></script>
+</html>

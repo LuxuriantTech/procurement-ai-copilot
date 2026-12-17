@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Comparateur local d'offres achats avec sources et refus explicites.">
+    <title>Table de comparaison · Copilote achats local</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au comparateur</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Accueil du copilote achats">
+        <span class="wordmark-mark" aria-hidden="true">PA</span>
+        <span>
+          <strong>Procurement Atlas</strong>
+          <small>atelier de comparaison local</small>
+        </span>
+      </a>
+      <p class="local-status"><span aria-hidden="true"></span> Hors ligne · données fictives</p>
+    </header>
+
+    <main id="main-content">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Table de comparaison · lot par lot</p>
+          <h1 id="page-title">Comparer sans confondre.</h1>
+          <p class="intro-copy">
+            Prix normalisés, variantes incompatibles et preuves fournisseur dans une seule lecture.
+            Le modèle peut confondre deux produits. Vérifiez la composition et le conditionnement avant de retenir une offre.
+          </p>
+        </div>
+        <dl class="method-note" aria-label="Règles de décision">
+          <div><dt>Décision</dt><dd>Règles + modèle local</dd></div>
+          <div><dt>Preuve</dt><dd>Source sur chaque réponse</dd></div>
+          <div><dt>Limite</dt><dd>Aucune commande automatique</dd></div>
+        </dl>
+      </section>
+
+      <section class="workbench" aria-label="Espace de comparaison">
+        <aside class="offer-rail" aria-labelledby="offers-title">
+          <div class="section-heading">
+            <div>
+              <p class="step">01 · Référence</p>
+              <h2 id="offers-title">Offres chargées</h2>
+            </div>
+            <span id="offer-count" class="count" aria-label="Nombre d'offres">—</span>
+          </div>
+
+          <div id="loading-state" class="state-note" role="status">
+            <span class="loading-mark" aria-hidden="true"></span>
+            Lecture des lignes sources…
+          </div>
+          <div id="empty-state" class="state-note" role="status" hidden>
+            Aucune offre dans le fichier chargé.
+          </div>
+          <div id="error-state" class="state-note state-error" role="alert" hidden>
+            <strong>Lecture impossible.</strong>
+            <span id="error-message">Vérifiez le fichier puis rechargez la page.</span>
+            <button id="retry-button" class="text-button" type="button">Réessayer</button>
+          </div>
+          <div id="offer-list" class="offer-list" role="group" aria-label="Offres disponibles"></div>
+
+          <div class="rail-footnote">
+            <strong>Lecture seule</strong>
+            <span>Le fichier JSON reste sur cette machine.</span>
+          </div>
+        </aside>
+
+        <div class="analysis-pane">
+          <div class="section-heading analysis-heading">
+            <div>
+              <p class="step">02 · Analyse</p>
+              <h2 id="comparison-title">Écart de prix et compatibilité</h2>
+            </div>
+            <button id="compare-button" class="primary-button" type="button" disabled>
+              Recalculer
+            </button>
+          </div>
+
+          <div id="analysis-live" class="sr-only" aria-live="polite"></div>
+
+          <div id="analysis-placeholder" class="analysis-placeholder">
+            <span class="document-glyph" aria-hidden="true"></span>
+            <p>Sélectionnez une offre de référence pour contrôler les lots comparables.</p>
+          </div>
+
+          <div id="comparison-result" hidden>
+            <div id="reference-summary" class="reference-summary"></div>
+
+            <div id="success-state" class="decision-strip decision-success" role="status" hidden>
+              <span class="decision-symbol" aria-hidden="true">✓</span>
+              <div>
+                <strong id="decision-title">Offre à vérifier</strong>
+                <span id="decision-detail"></span>
+              </div>
+            </div>
+            <div id="conflict-state" class="decision-strip decision-conflict" role="status" hidden>
+              <span class="decision-symbol" aria-hidden="true">!</span>
+              <div>
+                <strong>Aucun remplacement démontré</strong>
+                <span>Les candidats sont incompatibles ou insuffisamment décrits.</span>
+              </div>
+            </div>
+
+            <div class="table-wrap" tabindex="0" aria-label="Tableau des offres comparables">
+              <table>
+                <caption>Lots acceptés par le moteur hybride</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Fournisseur</th>
+                    <th scope="col">Lot</th>
+                    <th scope="col">Prix</th>
+                    <th scope="col">Par article</th>
+                    <th scope="col">Pour 100</th>
+                    <th scope="col">Écart</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-rows"></tbody>
+              </table>
+            </div>
+
+            <section class="exclusions" aria-labelledby="exclusions-title">
+              <div class="subheading">
+                <h3 id="exclusions-title">Écarts à ne pas masquer</h3>
+                <span id="exclusion-count">0</span>
+              </div>
+              <ul id="exclusion-list"></ul>
+            </section>
+          </div>
+
+          <section class="copilot" aria-labelledby="copilot-title">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="step">03 · Question bornée</p>
+                <h2 id="copilot-title">Interroger les preuves</h2>
+              </div>
+              <span class="model-label">ML local · sans API</span>
+            </div>
+
+            <form id="question-form">
+              <label for="question">Question sur l’offre sélectionnée</label>
+              <div class="question-row">
+                <input
+                  id="question"
+                  name="question"
+                  type="text"
+                  maxlength="500"
+                  autocomplete="off"
+                  placeholder="Ex. Quelle offre comparable est la moins chère ?"
+                  required
+                  disabled
+                >
+                <button id="ask-button" class="primary-button" type="submit" disabled>Analyser</button>
+              </div>
+              <div class="suggestions" aria-label="Exemples de questions">
+                <button type="button" data-question="Quel est le prix unitaire par article et pour 100 ml ?">Prix unitaire</button>
+                <button type="button" data-question="Quelle offre comparable est la moins chère ?">Meilleur comparable</button>
+                <button type="button" data-question="Quelle est la source de cette offre ?">Voir la preuve</button>
+              </div>
+            </form>
+
+            <div id="answer-panel" class="answer-panel" aria-live="polite" hidden>
+              <div class="answer-meta">
+                <span id="answer-status"></span>
+                <span id="answer-intent"></span>
+              </div>
+              <p id="answer-text"></p>
+              <ul id="answer-citations" class="citations"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Démonstration locale · aucune décision d’achat ni donnée client.</p>
+      <p>Les montants proviennent uniquement des lignes indiquées.</p>
+    </footer>
+  </body>
+</html>

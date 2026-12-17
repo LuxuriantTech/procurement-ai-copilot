@@ -1,0 +1,303 @@
+{
+  "decisions": [
+    {
+      "baseline": 1,
+      "case_id": "eval-cola-positive-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-cola-positive-wording",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-cola-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-cola-negative-variant",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-cola-negative-brand",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-farine-positive-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-farine-positive-wording",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-farine-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-farine-negative-variant",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-farine-negative-brand",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-savon-positive-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-savon-positive-wording",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-savon-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-savon-negative-variant",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-savon-negative-brand",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-huile-positive-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-huile-positive-wording",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-huile-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-huile-negative-variant",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-huile-negative-brand",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-cross-liquid-negative-family",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-cross-solid-negative-family",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-ambiguous-positive",
+      "hybrid": null,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-ambiguous-negative",
+      "hybrid": null,
+      "label": 0,
+      "ml": 1
+    }
+  ],
+  "negative_cases": [
+    {
+      "baseline": 0,
+      "case_id": "eval-cola-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-farine-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-savon-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-huile-positive-exact-pack",
+      "hybrid": 1,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-cross-liquid-negative-family",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-cross-solid-negative-family",
+      "hybrid": 0,
+      "label": 0,
+      "ml": 0
+    },
+    {
+      "baseline": 0,
+      "case_id": "eval-ambiguous-positive",
+      "hybrid": null,
+      "label": 1,
+      "ml": 1
+    },
+    {
+      "baseline": 1,
+      "case_id": "eval-ambiguous-negative",
+      "hybrid": null,
+      "label": 0,
+      "ml": 1
+    }
+  ],
+  "notes": [
+    "Données synthétiques uniquement.",
+    "Une abstention sur un cas positif réduit le rappel mais ne compte pas comme faux match.",
+    "Latence locale indicative, dépendante de la machine et du nombre d'itérations.",
+    "Aucun appel réseau ou modèle payant : coût externe mesuré à 0 EUR."
+  ],
+  "protocol_version": 1,
+  "random_state": 17,
+  "runtime": {
+    "python": "3.15.1",
+    "scikit_learn": "1.10.0"
+  },
+  "sample_counts": {
+    "evaluation_pairs": 24,
+    "training_pairs": 28
+  },
+  "split": {
+    "evaluation_families": [
+      "cola",
+      "farine",
+      "huile",
+      "savon"
+    ],
+    "leakage_detected": false,
+    "shared_offer_ids": [],
+    "training_families": [
+      "cafe",
+      "eau",
+      "lessive",
+      "papier",
+      "riz"
+    ],
+    "wording_templates": "distinct_train_and_evaluation_generators"
+  },
+  "strategies": {
+    "baseline": {
+      "abstentions": 0,
+      "coverage": 1.0,
+      "external_cost_eur": 0.0,
+      "false_matches": 3,
+      "false_non_matches": 5,
+      "mean_latency_ms": 0.023926,
+      "precision": 0.727273,
+      "recall": 0.615385,
+      "true_negatives": 8,
+      "true_positives": 8
+    },
+    "hybrid": {
+      "abstentions": 2,
+      "coverage": 0.916667,
+      "external_cost_eur": 0.0,
+      "false_matches": 0,
+      "false_non_matches": 0,
+      "mean_latency_ms": 0.096623,
+      "precision": 1.0,
+      "recall": 0.923077,
+      "true_negatives": 10,
+      "true_positives": 12
+    },
+    "ml": {
+      "abstentions": 0,
+      "coverage": 1.0,
+      "external_cost_eur": 0.0,
+      "false_matches": 1,
+      "false_non_matches": 0,
+      "mean_latency_ms": 0.172834,
+      "precision": 0.928571,
+      "recall": 1.0,
+      "true_negatives": 10,
+      "true_positives": 13
+    }
+  },
+  "training_latency_ms": 5.154453
+}
