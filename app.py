@@ -213,6 +213,16 @@ def answer_question(document: Any, request: AskRequest) -> dict[str, Any]:
                     intent="compare",
                 )
             candidate_id = report["best_comparable_id"]
+            if candidate_id is None:
+                tied = report["best_comparable_ids"]
+                return _refusal(
+                    "Plusieurs offres ont le même prix unitaire. Indiquez la référence à comparer.",
+                    "equal_unit_price",
+                    [citation(reference)]
+                    + [item["citations"][1] for item in report["comparables"][: len(tied)]],
+                    intent="compare",
+                    data={"candidate_ids": tied, "review_required": True},
+                )
             candidate = find_offer(document, candidate_id)
             assert candidate is not None
 

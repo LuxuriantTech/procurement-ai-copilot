@@ -189,19 +189,21 @@ def compare_offers(document: OffersDocument, reference_id: str) -> dict[str, Any
         else:
             excluded.append(item)
 
-    comparables.sort(
-        key=lambda item: Fraction(
-            item["offer"]["price_cents"],
-            item["offer"]["pack"] * item["offer"]["quantity"],
-        )
-    )
-    best_id = comparables[0]["offer"]["id"] if comparables else None
+    def unit_price(item: dict[str, Any]) -> Fraction:
+        offer = item["offer"]
+        return Fraction(offer["price_cents"], offer["pack"] * offer["quantity"])
+
+    comparables.sort(key=lambda item: (unit_price(item), item["offer"]["id"].casefold()))
+    minimum = unit_price(comparables[0]) if comparables else None
+    best_ids = [item["offer"]["id"] for item in comparables if unit_price(item) == minimum]
+    best_id = best_ids[0] if len(best_ids) == 1 else None
     status = "comparable_found" if comparables else "no_comparable_offer"
     return {
         "status": status,
         "reference": reference.model_dump(mode="json"),
         "reference_pricing": pricing(reference),
         "best_comparable_id": best_id,
+        "best_comparable_ids": best_ids,
         "comparables": comparables,
         "excluded": excluded,
         "citations": [citation(reference)],

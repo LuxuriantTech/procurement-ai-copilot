@@ -1,6 +1,6 @@
 # procurement-ai-copilot
 
-[Try the browser demo](https://luxuriant-achats.vercel.app/)
+[Try the browser demo](https://ardianmehaj.dev/projects/procurement-ai-copilot/)
 
 Compare structured synthetic offers, inspect variant warnings, and edit a one-line invoice check in euros. A single CSV can include several suppliers. For the six-can example, the app identifies Boreal as 30 cents cheaper than Atlas and asks the buyer to review the comparison. It does not make an automatic substitution.
 
@@ -17,6 +17,8 @@ uv run --frozen uvicorn app:app --host 127.0.0.1 --port 8792
 ```
 
 Open `http://127.0.0.1:8792/` and ask `Comparer a1 et b1`.
+
+When several comparable offers share the lowest unit price, the comparison API lists their IDs in `best_comparable_ids` and returns `null` for `best_comparable_id`. If you ask for the cheapest option without naming a candidate, the assistant returns `equal_unit_price` and asks which pair to compare.
 
 ![Application preview](docs/preview.png)
 
