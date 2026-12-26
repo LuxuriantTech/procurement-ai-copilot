@@ -400,6 +400,11 @@ tr.ref {
   font-weight: 600;
   min-width: 0;
 }
+.field:has(select) {
+  padding: 6px;
+  margin: -6px;
+  overflow: clip;
+}
 .field input,
 .field select {
   font-weight: 400;
