@@ -20,6 +20,7 @@ const elements = {
   reference: document.querySelector("#reference-summary"),
   success: document.querySelector("#success-state"),
   conflict: document.querySelector("#conflict-state"),
+  decisionTitle: document.querySelector("#decision-title"),
   decisionDetail: document.querySelector("#decision-detail"),
   rows: document.querySelector("#comparison-rows"),
   exclusionList: document.querySelector("#exclusion-list"),
@@ -160,7 +161,15 @@ function renderComparison(report) {
   show(elements.success, hasComparable);
   show(elements.conflict, !hasComparable);
   if (hasComparable) {
-    const best = report.comparables[0];
+    if (report.best_comparable_ids.length > 1) {
+      const count = report.best_comparable_ids.length;
+      elements.decisionTitle.textContent = "Égalité de prix unitaire";
+      elements.decisionDetail.textContent = `${count} offres au prix minimum. Comparez les conditions avant de choisir.`;
+      elements.live.textContent = `${count} offres à égalité. Aucun fournisseur privilégié.`;
+      return;
+    }
+    elements.decisionTitle.textContent = "Offre à vérifier";
+    const best = report.comparables.find(item => item.offer.id === report.best_comparable_id);
     const probability = Math.round(best.matching.probability * 100);
     elements.decisionDetail.textContent = `${best.offer.supplier} · score du modèle ${probability}/100 · équivalence à confirmer`;
   }

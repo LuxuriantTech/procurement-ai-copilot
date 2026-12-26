@@ -82,6 +82,7 @@ boot(({ rows }) => {
       .filter((r) => r.difference !== undefined)
       .sort((a, b) => a.difference - b.difference);
     const best = candidates[0];
+    const tied = candidates.filter((item) => item.difference === best.difference).length;
     const stats = el(
       "section",
       "stats",
@@ -94,7 +95,9 @@ boot(({ rows }) => {
       metric(
         "Lot similaire le moins cher",
         best ? money(best.o.price) : "Aucun",
-        best ? best.o.supplier + " · " + best.o.id : "Comparer manuellement",
+        tied > 1
+          ? tied + " lots à égalité"
+          : best ? best.o.supplier + " · " + best.o.id : "Comparer manuellement",
       ),
       metric(
         "Écart par lot",

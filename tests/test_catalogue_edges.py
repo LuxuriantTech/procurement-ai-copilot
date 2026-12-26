@@ -82,3 +82,36 @@ def test_even_a_high_scoring_match_requires_human_review():
     assert result["reason_code"] == "human_review_required"
     assert {row["offer_id"] for row in result["citations"]} == {"a1", "b1"}
     assert client.get("/compare/a1").json()["comparables"][0]["review_required"] is True
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+def test_equal_unit_prices_do_not_pick_a_supplier_by_file_order(tmp_path: Path, reverse):
+    document = json.loads(DEFAULT_OFFERS_FILE.read_text())
+    offers = document["offers"]
+    offers.append(
+        {
+            **offers[1],
+            "id": "d1",
+            "supplier": "Delta",
+            "source": "delta.csv:2",
+            "pack": 12,
+            "price_cents": 840,
+            "name": "Cola Classic 12 x 330 ml",
+        }
+    )
+    if reverse:
+        offers.reverse()
+    source = tmp_path / "offers.json"
+    source.write_text(json.dumps(document))
+    client = TestClient(create_app(source))
+    report = client.get("/compare/a1").json()
+    assert report["status"] == "comparable_found"
+    assert report["best_comparable_id"] is None
+    assert report["best_comparable_ids"] == ["b1", "d1"]
+    answer = client.post("/ask", json={"offer_id": "a1", "question": "Qui est moins cher ?"}).json()
+    assert answer["reason_code"] == "equal_unit_price"
+    assert answer["data"] == {"candidate_ids": ["b1", "d1"], "review_required": True}
+    assert {row["offer_id"] for row in answer["citations"]} == {"a1", "b1", "d1"}
+    specific = client.post("/ask", json={"offer_id": "a1", "question": "Comparer a1 et d1"}).json()
+    assert specific["status"] == "answered"
+    assert specific["data"]["candidate_id"] == "d1"

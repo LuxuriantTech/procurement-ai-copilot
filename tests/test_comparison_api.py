@@ -12,6 +12,7 @@ def test_compare_reference_finds_only_the_equivalent_cheaper_pack() -> None:
     payload = response.json()
     assert payload["status"] == "comparable_found"
     assert payload["best_comparable_id"] == "b1"
+    assert payload["best_comparable_ids"] == ["b1"]
 
     comparable = payload["comparables"][0]
     assert comparable["offer"]["id"] == "b1"
@@ -45,6 +46,7 @@ def test_variant_reference_has_no_comparable_substitute() -> None:
     payload = response.json()
     assert payload["status"] == "no_comparable_offer"
     assert payload["best_comparable_id"] is None
+    assert payload["best_comparable_ids"] == []
     assert payload["comparables"] == []
     assert {item["offer"]["id"] for item in payload["excluded"]} == {"a1", "b1"}
 
